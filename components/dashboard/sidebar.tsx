@@ -38,23 +38,25 @@ interface SidebarBodyProps {
 
 function ProbeMeshCard() {
   return (
-    <div className="mt-6 rounded-[8px] border border-border bg-surface p-4">
+    <div className="mt-6 rounded-[8px] border border-border bg-surface p-3.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="eyebrow text-ink-subtle">Probe mesh</span>
+        <span className="font-mono text-[11px] font-semibold tracking-[0.06em] text-ink-muted uppercase">
+          Probe mesh
+        </span>
         <span className="relative flex size-1.5" aria-hidden="true">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
-          <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
+          <span className="relative inline-flex size-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
         </span>
       </div>
       <ul className="mt-3 flex flex-col gap-1.5">
         {PROBE_REGIONS.map((region) => (
           <li key={region.name} className="flex items-center justify-between gap-2 font-mono text-[12px] leading-4">
             <span className="text-ink-muted">{region.name}</span>
-            <span className="text-ink-soft tabular-nums">{region.latency}</span>
+            <span className="font-semibold text-foreground tabular-nums">{region.latency}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-3 border-t border-border pt-3 font-mono text-[11px] leading-4 text-ink-subtle">
+      <p className="mt-3 border-t border-border pt-2.5 font-mono text-[11px] leading-4 text-ink-subtle">
         self-hosted · 3 regions live
       </p>
     </div>
@@ -98,23 +100,28 @@ function SidebarBody({ user, activeIncidents, collapsed, onNavigate }: SidebarBo
                 className={cn(
                   'group relative flex h-9 items-center gap-2.5 rounded-[6px] px-2.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
                   collapsed && 'justify-center px-0',
-                  active ? 'bg-surface text-foreground' : 'text-ink-muted hover:bg-surface hover:text-foreground',
+                  active
+                    ? 'bg-primary/10 text-primary'
+                    : 'text-ink-muted hover:bg-surface hover:text-foreground',
                 )}
               >
                 {active && (
-                  <span aria-hidden="true" className="absolute top-1/2 left-0 h-4 w-[2px] -translate-y-1/2 bg-primary" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-1.5 left-0 w-[2px] rounded-full bg-primary"
+                  />
                 )}
                 <Icon
                   className={cn(
                     'size-4 shrink-0',
-                    active ? 'text-primary' : 'text-ink-subtle group-hover:text-ink-muted',
+                    active ? 'text-primary' : 'text-ink-subtle group-hover:text-foreground',
                   )}
                   aria-hidden="true"
                 />
                 {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
                 {!collapsed && item.href === '/console/incidents' && activeIncidents > 0 && (
                   <span
-                    className="rounded-[4px] border border-border px-1.5 font-mono text-[11px] leading-4 text-danger tabular-nums"
+                    className="rounded-[4px] border border-danger/35 bg-danger/10 px-1.5 py-px font-mono text-[11px] leading-4 font-semibold text-danger tabular-nums"
                     aria-label={`${activeIncidents} open incidents`}
                   >
                     {activeIncidents}
@@ -176,25 +183,25 @@ function SidebarBody({ user, activeIncidents, collapsed, onNavigate }: SidebarBo
         ) : (
           <>
             <div className="flex items-center gap-3">
-              <span className="gold-texture grid size-8 shrink-0 place-items-center rounded-[4px] font-mono text-[11px] font-semibold text-[#1a1204]">
+              <span className="gold-texture grid size-8 shrink-0 place-items-center rounded-[5px] font-mono text-[11px] font-bold text-[#1a1204]">
                 {initialsOf(user.name)}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm leading-5 text-foreground">{user.name}</p>
-                <p className="truncate font-mono text-[11px] leading-4 text-ink-subtle">{user.email}</p>
+                <p className="truncate text-sm leading-5 font-semibold text-foreground">{user.name}</p>
+                <p className="truncate font-mono text-[11px] leading-4 text-ink-muted">{user.email}</p>
               </div>
-              <span className="rounded-[4px] border border-border px-1.5 py-0.5 font-mono text-[10px] tracking-[0.06em] text-ink-muted uppercase">
+              <span className="rounded-[4px] border border-primary/35 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.04em] text-primary uppercase">
                 {user.role}
               </span>
             </div>
             <Button
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={handleSignOut}
               disabled={pending}
-              className="mt-2 w-full justify-start px-2 text-ink-muted"
+              className="mt-3 w-full justify-center border-border bg-surface/60 font-mono text-[11.5px] font-medium text-ink-muted hover:text-foreground"
             >
-              <LogOutIcon />
+              <LogOutIcon className="size-3.5" />
               {pending ? 'Signing out…' : 'Sign out'}
             </Button>
           </>

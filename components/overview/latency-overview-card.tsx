@@ -26,31 +26,37 @@ export function LatencyOverviewCard({ series }: { series: AggregatePoint[] }) {
     <section aria-labelledby="aggregate-latency-heading" className="panel-card">
       <div className="flex flex-col gap-5 px-5 pt-6 sm:flex-row sm:items-end sm:justify-between sm:px-6">
         <div>
-          <p className="eyebrow text-ink-subtle">Aggregate latency</p>
+          <p className="font-mono text-[11px] leading-4 font-semibold tracking-[0.06em] text-primary uppercase">
+            Aggregate latency
+          </p>
           <h2
             id="aggregate-latency-heading"
-            className="mt-2 font-display text-[24px] leading-[28px] font-medium tracking-[-0.01em]"
+            className="mt-1.5 font-display text-[22px] leading-[28px] font-semibold tracking-[-0.015em]"
           >
             Response time across the fleet
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-ink-muted">
+          <p className="mt-1.5 max-w-xl text-sm leading-6 text-ink-muted">
             Average and p95 response time in 30-minute buckets. Hover any point for the exact window.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <div className="flex items-center gap-4 font-mono text-[12px] leading-4 tracking-[0.3px] text-ink-subtle uppercase">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex items-center gap-4 font-mono text-[11px] leading-4 font-medium tracking-[0.05em] text-ink-muted uppercase">
             <span className="flex items-center gap-2">
-              <span className="h-px w-4 bg-chart-1" aria-hidden="true" />
+              <span className="h-[2px] w-3.5 rounded-full bg-chart-1" aria-hidden="true" />
               Average
             </span>
             <span className="flex items-center gap-2">
-              <span className="h-0 w-4 border-t border-dashed border-chart-2" aria-hidden="true" />
+              <span className="h-0 w-3.5 border-t border-dashed border-chart-2" aria-hidden="true" />
               p95
             </span>
           </div>
 
-          <div role="group" aria-label="Time range" className="flex items-center gap-4">
+          <div
+            role="group"
+            aria-label="Time range"
+            className="inline-flex rounded-[7px] border border-border bg-surface p-0.5"
+          >
             {RANGES.map((item) => {
               const selected = range === item.key
               return (
@@ -60,12 +66,13 @@ export function LatencyOverviewCard({ series }: { series: AggregatePoint[] }) {
                   aria-pressed={selected}
                   onClick={() => setRange(item.key)}
                   className={cn(
-                    'relative h-8 px-0.5 font-mono text-[12px] tracking-[0.3px] uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
-                    selected ? 'text-foreground' : 'text-ink-subtle hover:text-ink-soft',
+                    'cursor-pointer rounded-[5px] px-2.5 py-1 font-mono text-[11.5px] font-semibold tracking-[0.04em] uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
+                    selected
+                      ? 'bg-primary/15 text-primary'
+                      : 'text-ink-muted hover:text-foreground',
                   )}
                 >
                   {item.label}
-                  {selected && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-primary" />}
                 </button>
               )
             })}
@@ -79,20 +86,26 @@ export function LatencyOverviewCard({ series }: { series: AggregatePoint[] }) {
 
       <dl className="grid grid-cols-3 gap-px border-t border-border bg-border">
         <div className="bg-background px-5 py-4 sm:px-6">
-          <dt className="eyebrow text-ink-subtle">Avg now</dt>
-          <dd className="mt-2 font-display text-[20px] leading-6 font-medium tabular-nums">
+          <dt className="font-mono text-[11px] font-semibold tracking-[0.06em] text-ink-muted uppercase">
+            Avg now
+          </dt>
+          <dd className="mt-1.5 font-display text-[20px] leading-6 font-semibold tabular-nums">
             {latest ? formatMs(latest.avgMs) : '—'}
           </dd>
         </div>
         <div className="bg-background px-5 py-4 sm:px-6">
-          <dt className="eyebrow text-ink-subtle">Peak p95</dt>
-          <dd className="mt-2 font-display text-[20px] leading-6 font-medium tabular-nums">
+          <dt className="font-mono text-[11px] font-semibold tracking-[0.06em] text-ink-muted uppercase">
+            Peak p95
+          </dt>
+          <dd className="mt-1.5 font-display text-[20px] leading-6 font-semibold text-primary tabular-nums">
             {formatMs(peakP95)}
           </dd>
         </div>
         <div className="bg-background px-5 py-4 sm:px-6">
-          <dt className="eyebrow text-ink-subtle">Window</dt>
-          <dd className="mt-2 font-display text-[20px] leading-6 font-medium">last {activeRange.label}</dd>
+          <dt className="font-mono text-[11px] font-semibold tracking-[0.06em] text-ink-muted uppercase">
+            Window
+          </dt>
+          <dd className="mt-1.5 font-display text-[20px] leading-6 font-semibold">last {activeRange.label}</dd>
         </div>
       </dl>
     </section>

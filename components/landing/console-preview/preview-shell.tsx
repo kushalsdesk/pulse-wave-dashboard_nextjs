@@ -47,6 +47,12 @@ const NAV_ITEMS: { key: PreviewNavKey; icon: React.ComponentType<{ className?: s
   { key: 'Settings', icon: SettingsIcon },
 ]
 
+const PREVIEW_ANCHORS: Partial<Record<PreviewNavKey, string>> = {
+  Overview: 'preview-overview',
+  Monitors: 'preview-monitors',
+  Incidents: 'preview-incidents',
+}
+
 export function PreviewShell({
   index,
   title,
@@ -125,7 +131,10 @@ export function PreviewShell({
   }
 
   return (
-    <article className="border-t border-border pt-10 first:border-t-0 first:pt-0 lg:pt-14">
+    <article
+      id={PREVIEW_ANCHORS[activeNav]}
+      className="scroll-mt-20 border-t border-border pt-10 first:border-t-0 first:pt-0 lg:pt-14"
+    >
       {/* Intro & Guided Spotlight Bullets */}
       <div className="mb-8 max-w-[820px]">
         <p className="font-mono text-[12px] font-semibold tracking-[0.08em] text-primary">{index}</p>
@@ -201,7 +210,7 @@ export function PreviewShell({
               </span>
               <span className="font-mono text-[12px] tracking-[0.01em] text-[#a1a1aa]">{url}</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.1em] text-[#71717a]">
+            <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-[#a1a1aa]">
               <span className="pw-cp-dot gold" aria-hidden="true" />
               <span>LIVE</span>
             </div>
@@ -235,37 +244,56 @@ export function PreviewShell({
                   </div>
 
                   <div className="px-2.5 py-3.5">
-                    <div className="px-2 pb-2 font-mono text-[9.5px] tracking-[0.1em] text-[#52525b]">
+                    <div className="px-2 pb-2 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#8b8b95]">
                       WORKSPACE
                     </div>
                     {NAV_ITEMS.map(({ key, icon: Icon }) => {
                       const isActive = key === activeNav
+                      const targetId = PREVIEW_ANCHORS[key]
                       return (
                         <button
                           key={key}
                           type="button"
+                          aria-current={isActive ? 'true' : undefined}
                           onClick={() => {
-                            if (!isActive) showToast(`Previewing Capture ${index} · ${title}`)
+                            if (isActive) {
+                              showToast(`Viewing Capture ${index} · ${title}`)
+                              return
+                            }
+                            if (targetId) {
+                              const el = document.getElementById(targetId)
+                              if (el) {
+                                const prefersReduced = window.matchMedia(
+                                  '(prefers-reduced-motion: reduce)',
+                                ).matches
+                                el.scrollIntoView({
+                                  behavior: prefersReduced ? 'auto' : 'smooth',
+                                  block: 'start',
+                                })
+                                return
+                              }
+                            }
+                            showToast(`${key} preview coming soon — open /console/settings to explore live`)
                           }}
                           className={cn(
-                            'relative mb-0.5 flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2.5 py-[7px] text-left text-[12px] font-medium transition-colors',
+                            'relative mb-0.5 flex w-full cursor-pointer items-center justify-between rounded-[6px] px-2.5 py-[7px] text-left text-[12.5px] font-medium transition-colors',
                             isActive
-                              ? 'bg-[#f5b82e]/[0.1] text-[#ffe082]'
-                              : 'text-[#71717a] hover:bg-white/[0.03] hover:text-[#e4e4e7]',
+                              ? 'bg-[#f5b82e]/[0.12] text-[#ffe082]'
+                              : 'text-[#a1a1aa] hover:bg-white/[0.05] hover:text-white',
                           )}
                         >
                           {isActive && (
                             <span
                               aria-hidden="true"
-                              className="absolute inset-y-1 left-0 w-[2px] rounded-full bg-[#f5b82e]"
+                              className="absolute inset-y-1.5 left-0 w-[2px] rounded-full bg-[#f5b82e]"
                             />
                           )}
                           <span className="flex items-center gap-2">
-                            <Icon className="size-[13px]" aria-hidden="true" />
+                            <Icon className="size-[14px]" aria-hidden="true" />
                             <span>{key}</span>
                           </span>
                           {key === 'Incidents' && openIncidentsCount > 0 && (
-                            <span className="rounded-[4px] border border-[#f87171]/30 bg-[#f87171]/15 px-1.5 font-mono text-[10px] text-[#f87171]">
+                            <span className="rounded-[4px] border border-[#f87171]/35 bg-[#f87171]/15 px-1.5 py-px font-mono text-[11px] font-semibold text-[#fca5a5]">
                               {openIncidentsCount}
                             </span>
                           )}
@@ -275,20 +303,20 @@ export function PreviewShell({
                   </div>
 
                   {/* Probe Mesh Card */}
-                  <div className="mx-3 mt-1 rounded-[8px] border border-[#1c1c22] bg-[#0c0c10] p-2.5">
-                    <div className="mb-2 flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] text-[#71717a]">
+                  <div className="mx-3 mt-1 rounded-[8px] border border-[#23232b] bg-[#0c0c10] p-3">
+                    <div className="mb-2 flex items-center justify-between font-mono text-[11px] font-semibold tracking-[0.05em] text-[#a1a1aa]">
                       <span>PROBE MESH</span>
                       <span className="pw-cp-dot gold" aria-hidden="true" />
                     </div>
-                    <div className="flex flex-col gap-1 font-mono text-[10.5px] text-[#a1a1aa]">
+                    <div className="flex flex-col gap-1.5 font-mono text-[11.5px] font-medium text-[#b4b4bd]">
                       {(['eu-west', 'us-east', 'ap-south'] as const).map((region, idx) => (
                         <div key={region} className="flex items-center justify-between">
                           <span>{region}</span>
-                          <span className="tabular text-[#f4f4f5]">{meshMs[idx]}ms</span>
+                          <span className="tabular font-semibold text-[#f4f4f5]">{meshMs[idx]}ms</span>
                         </div>
                       ))}
                     </div>
-                    <div className="mt-2 border-t border-[#1c1c22] pt-1.5 font-mono text-[9.5px] text-[#52525b]">
+                    <div className="mt-2.5 border-t border-[#23232b] pt-2 font-mono text-[11px] text-[#8b8b95]">
                       self-hosted · 3 regions live
                     </div>
                   </div>
@@ -297,23 +325,23 @@ export function PreviewShell({
                 {/* User Footer */}
                 <div className="border-t border-[#1c1c22] p-3">
                   <div className="flex items-center gap-2">
-                    <div className="flex size-7 shrink-0 items-center justify-center rounded-[5px] bg-gradient-to-br from-[#ffe082] to-[#d98a16] font-mono text-[10px] font-bold text-[#070709]">
+                    <div className="flex size-7 shrink-0 items-center justify-center rounded-[5px] bg-gradient-to-br from-[#ffe082] to-[#d98a16] font-mono text-[11px] font-bold text-[#070709]">
                       AM
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[11.5px] font-semibold text-[#f4f4f5]">Alex Morgan</div>
-                      <div className="truncate font-mono text-[9.5px] text-[#71717a]">demo@pulsewave.dev</div>
+                      <div className="truncate text-[12px] font-semibold text-[#f4f4f5]">Alex Morgan</div>
+                      <div className="truncate font-mono text-[11px] text-[#9ca3af]">demo@pulsewave.dev</div>
                     </div>
-                    <span className="rounded-[4px] border border-[#f5b82e]/30 bg-[#f5b82e]/10 px-1 font-mono text-[8.5px] font-semibold text-[#ffe082]">
+                    <span className="rounded-[4px] border border-[#f5b82e]/35 bg-[#f5b82e]/12 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.03em] text-[#ffe082]">
                       OWNER
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => showToast('Signed in as demo@pulsewave.dev (seeded preview)')}
-                    className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[5px] border border-[#1c1c22] bg-white/[0.02] py-1 font-mono text-[10px] text-[#71717a] transition-colors hover:border-[#272730] hover:text-[#e4e4e7]"
+                    className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[5px] border border-[#272730] bg-white/[0.03] py-1.5 font-mono text-[11px] font-medium text-[#a1a1aa] transition-colors hover:border-[#3a3a46] hover:text-white"
                   >
-                    <LogOutIcon className="size-3" aria-hidden="true" />
+                    <LogOutIcon className="size-3.5" aria-hidden="true" />
                     <span>Sign out</span>
                   </button>
                 </div>
@@ -324,8 +352,10 @@ export function PreviewShell({
                 {/* Top Bar */}
                 <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[#1c1c22] bg-[#09090d] px-4">
                   <div className="flex items-baseline gap-2.5">
-                    <span className="font-mono text-[9.5px] tracking-[0.1em] text-[#52525b]">{crumb}</span>
-                    <span className="text-[13.5px] font-semibold tracking-[-0.015em] text-white">
+                    <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#8b8b95]">
+                      {crumb}
+                    </span>
+                    <span className="text-[14px] font-semibold tracking-[-0.015em] text-white">
                       {pageTitle}
                     </span>
                   </div>
@@ -340,25 +370,29 @@ export function PreviewShell({
                           onChange={(e) => onSearchChange(e.target.value)}
                           placeholder={searchPlaceholder}
                           aria-label={searchPlaceholder}
-                          className="w-[125px] bg-transparent text-[11px] text-[#f4f4f5] placeholder-[#52525b] outline-none"
+                          className="w-[125px] bg-transparent text-[12px] text-[#f4f4f5] placeholder-[#71717a] outline-none"
                         />
-                        <span className="rounded bg-[#1c1c22] px-1 font-mono text-[9px] text-[#71717a]">⌘K</span>
+                        <span className="rounded bg-[#1c1c22] px-1.5 py-px font-mono text-[10px] font-medium text-[#a1a1aa]">
+                          ⌘K
+                        </span>
                       </div>
                     ) : (
                       <button
                         type="button"
                         onClick={() => showToast('Demo preview — open /console to search live monitors')}
-                        className="flex cursor-pointer items-center gap-3 rounded-[6px] border border-[#272730] bg-[#0d0d11] px-2.5 py-1 text-[11px] text-[#52525b] transition-colors hover:border-[#f5b82e]/35 hover:text-[#a1a1aa]"
+                        className="flex cursor-pointer items-center gap-3 rounded-[6px] border border-[#272730] bg-[#0d0d11] px-2.5 py-1 text-[12px] text-[#8b8b95] transition-colors hover:border-[#f5b82e]/35 hover:text-[#d4d4d8]"
                       >
                         <span>{searchPlaceholder}</span>
-                        <span className="rounded bg-[#1c1c22] px-1 font-mono text-[9px] text-[#71717a]">⌘K</span>
+                        <span className="rounded bg-[#1c1c22] px-1.5 py-px font-mono text-[10px] font-medium text-[#a1a1aa]">
+                          ⌘K
+                        </span>
                       </button>
                     )}
 
-                    <div className="hidden items-center gap-1.5 rounded-[6px] border border-[#34d399]/25 bg-[#34d399]/[0.06] px-2 py-1 font-mono text-[9.5px] tracking-[0.06em] text-[#a1a1aa] xl:flex">
+                    <div className="hidden items-center gap-1.5 rounded-[6px] border border-[#34d399]/30 bg-[#34d399]/[0.08] px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.04em] text-[#b4b4bd] xl:flex">
                       <span className="pw-cp-dot emerald" aria-hidden="true" />
                       <span>
-                        LIVE STREAM / <strong className="text-[#34d399]">CONNECTED</strong>
+                        LIVE STREAM / <strong className="font-semibold text-[#34d399]">CONNECTED</strong>
                       </span>
                     </div>
 
@@ -368,7 +402,7 @@ export function PreviewShell({
                         onNewMonitorClick ??
                         (() => showToast('Demo workspace is read-only · Open /console to create monitors'))
                       }
-                      className="cursor-pointer rounded-[6px] bg-gradient-to-br from-[#ffe082] to-[#f5b82e] px-2.5 py-1 text-[11px] font-semibold text-[#070709] transition-opacity hover:opacity-90"
+                      className="cursor-pointer rounded-[6px] bg-gradient-to-br from-[#ffe082] to-[#f5b82e] px-3 py-1.5 text-[12px] font-semibold text-[#070709] transition-opacity hover:opacity-90"
                     >
                       + New monitor
                     </button>

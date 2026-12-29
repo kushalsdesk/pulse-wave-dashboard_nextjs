@@ -1254,14 +1254,15 @@
 .pw-cp-tooltip {
   position: absolute;
   top: 10px;
-  min-width: 168px;
-  padding: 9px 11px;
+  min-width: 176px;
+  padding: 10px 12px;
   border-radius: 8px;
   background: rgba(14, 14, 19, 0.96);
   border: 1px solid rgba(245, 184, 46, 0.35);
   box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.85);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
+  font-weight: 500;
   pointer-events: none;
   z-index: 12;
   transition: opacity 0.14s ease;
@@ -1269,6 +1270,12 @@
 
 .pw-cp-outage-glow {
   background: radial-gradient(circle at 86% 24%, rgba(248, 113, 113, 0.12), transparent 62%), #0b0b0e;
+}
+.pw-dash-outage-glow {
+  background: radial-gradient(circle at 88% 22%, rgba(190, 18, 60, 0.08), transparent 64%), var(--background);
+}
+.dark .pw-dash-outage-glow {
+  background: radial-gradient(circle at 88% 22%, rgba(248, 113, 113, 0.14), transparent 62%), var(--background);
 }
 .pw-cp-stamps-spotlit {
   border-color: rgba(245, 184, 46, 0.5) !important;

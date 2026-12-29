@@ -71,7 +71,7 @@ const BULLETS: PreviewBullet[] = [
 
 const W = 820
 const H = 178
-const PAD_L = 46
+const PAD_L = 54
 const PAD_R = 14
 const PAD_T = 14
 const PAD_B = 26
@@ -267,26 +267,26 @@ export function OverviewPreview({
       searchValue={query}
       onSearchChange={setQuery}
       topbarExtra={
-        <div className="flex flex-wrap items-center gap-4 border-b border-[#1c1c22] bg-[#0a0a0e] px-4 py-1.5 font-mono text-[10px] tracking-[0.06em] text-[#71717a]">
-          <span className="inline-flex items-center gap-1.5 text-[#ffe082]">
+        <div className="flex flex-wrap items-center gap-4 border-b border-[#1c1c22] bg-[#0a0a0e] px-4 py-2 font-mono text-[11px] font-medium tracking-[0.04em] text-[#9ca3af]">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-[#ffe082]">
             <span className="pw-cp-dot gold" aria-hidden="true" />
             TELEMETRY
           </span>
           <span>
-            ENV <strong className="font-medium text-[#d4d4d8]">production</strong>
+            ENV <strong className="font-semibold text-[#e4e4e7]">production</strong>
           </span>
           <span>
             CHECKS TRACKED{' '}
-            <strong className="tabular font-medium text-[#d4d4d8]">{formatNumber(checksTracked)}</strong>
+            <strong className="tabular font-semibold text-[#e4e4e7]">{formatNumber(checksTracked)}</strong>
           </span>
           <span>
-            ALERT ROUTES <strong className="font-medium text-[#d4d4d8]">11</strong>
+            ALERT ROUTES <strong className="font-semibold text-[#e4e4e7]">11</strong>
           </span>
           <span>
-            OPEN INCIDENTS <strong className="font-medium text-[#f87171]">{facts.openIncidents}</strong>
+            OPEN INCIDENTS <strong className="font-semibold text-[#fca5a5]">{facts.openIncidents}</strong>
           </span>
           <span className="hidden xl:inline">
-            DATA SOURCE <strong className="font-medium text-[#d4d4d8]">in-memory seed</strong>
+            DATA SOURCE <strong className="font-semibold text-[#e4e4e7]">in-memory seed</strong>
           </span>
         </div>
       }
@@ -297,44 +297,44 @@ export function OverviewPreview({
           <div className={cn('pw-cp-zone shrink-0', spotlight === 'kpi' && 'is-spotlit')}>
             <div className="grid grid-cols-4 gap-px overflow-hidden rounded-[8px] border border-[#1c1c22] bg-[#1c1c22]">
               <div className="bg-[#0b0b0e] p-3.5">
-                <div className="flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] text-[#71717a]">
+                <div className="flex items-center justify-between font-mono text-[11px] font-semibold tracking-[0.04em] text-[#9ca3af]">
                   <span>TOTAL MONITORS</span>
-                  <GlobeIcon className="size-[13px]" aria-hidden="true" />
+                  <GlobeIcon className="size-[14px] text-[#a1a1aa]" aria-hidden="true" />
                 </div>
                 <div className="mt-2 font-display text-[26px] leading-none font-semibold text-white">9</div>
-                <div className="mt-1.5 text-[10.5px] text-[#71717a]">1 paused · 8 actively probing</div>
+                <div className="mt-1.5 text-[11.5px] text-[#9ca3af]">1 paused · 8 actively probing</div>
               </div>
 
               <div className="bg-[#0b0b0e] p-3.5">
-                <div className="flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] text-[#71717a]">
+                <div className="flex items-center justify-between font-mono text-[11px] font-semibold tracking-[0.04em] text-[#9ca3af]">
                   <span>OPERATIONAL</span>
-                  <CheckCircle2Icon className="size-[13px] text-[#34d399]" aria-hidden="true" />
+                  <CheckCircle2Icon className="size-[14px] text-[#34d399]" aria-hidden="true" />
                 </div>
                 <div className="mt-2 font-display text-[26px] leading-none font-semibold text-white">
-                  6<span className="ml-1 font-mono text-[11px] font-normal text-[#71717a]">of 9</span>
+                  6<span className="ml-1 font-mono text-[12px] font-medium text-[#9ca3af]">of 9</span>
                 </div>
-                <div className="mt-1.5 text-[10.5px] text-[#71717a]">67% answering with a 2xx response</div>
+                <div className="mt-1.5 text-[11.5px] text-[#9ca3af]">67% answering with a 2xx response</div>
               </div>
 
               <div className="pw-cp-outage-glow p-3.5">
-                <div className="flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] text-[#71717a]">
+                <div className="flex items-center justify-between font-mono text-[11px] font-semibold tracking-[0.04em] text-[#9ca3af]">
                   <span>ACTIVE OUTAGES</span>
-                  <AlertTriangleIcon className="size-[13px] text-[#f87171]" aria-hidden="true" />
+                  <AlertTriangleIcon className="size-[14px] text-[#f87171]" aria-hidden="true" />
                 </div>
                 <div className="mt-2 font-display text-[26px] leading-none font-semibold text-[#f87171]">2</div>
-                <div className="mt-1.5 text-[10.5px] text-[#71717a]">Suspected and confirmed need triage</div>
+                <div className="mt-1.5 text-[11.5px] text-[#9ca3af]">Suspected and confirmed need triage</div>
               </div>
 
               <div className="bg-[#0b0b0e] p-3.5">
-                <div className="flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] text-[#71717a]">
+                <div className="flex items-center justify-between font-mono text-[11px] font-semibold tracking-[0.04em] text-[#9ca3af]">
                   <span>AVG RESPONSE TIME</span>
-                  <ClockIcon className="size-[13px]" aria-hidden="true" />
+                  <ClockIcon className="size-[14px] text-[#a1a1aa]" aria-hidden="true" />
                 </div>
                 <div className="tabular mt-2 font-display text-[26px] leading-none font-semibold text-white">
                   {avgMs}
-                  <span className="ml-0.5 font-mono text-[11px] font-normal text-[#71717a]">ms</span>
+                  <span className="ml-0.5 font-mono text-[12px] font-medium text-[#9ca3af]">ms</span>
                 </div>
-                <div className="mt-1.5 text-[10.5px] text-[#71717a]">Latest probe across healthy monitors</div>
+                <div className="mt-1.5 text-[11.5px] text-[#9ca3af]">Latest probe across healthy monitors</div>
               </div>
             </div>
           </div>
@@ -344,18 +344,18 @@ export function OverviewPreview({
             <div className="overflow-hidden rounded-[8px] border border-[#1c1c22] bg-[#0b0b0e]">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1c1c22] px-4 py-3.5">
                 <div>
-                  <div className="font-mono text-[9.5px] tracking-[0.08em] text-[#f5b82e]">
+                  <div className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#f5b82e]">
                     AGGREGATE LATENCY
                   </div>
-                  <h4 className="mt-0.5 text-[14.5px] font-semibold text-white">
+                  <h4 className="mt-0.5 text-[15px] font-semibold text-white">
                     Response time across the fleet
                   </h4>
-                  <p className="mt-0.5 text-[11px] text-[#71717a]">
+                  <p className="mt-0.5 text-[12px] text-[#9ca3af]">
                     Average and p95 response time in 30-minute buckets. Hover any point for the exact window.
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-3 font-mono text-[9.5px] text-[#71717a]">
+                  <div className="flex items-center gap-3 font-mono text-[11px] font-medium text-[#9ca3af]">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="h-[2px] w-3 bg-[#f5b82e]" />
                       AVERAGE
@@ -375,10 +375,10 @@ export function OverviewPreview({
                           setHoverIdx(null)
                         }}
                         className={cn(
-                          'cursor-pointer rounded-[4px] px-2 py-0.5 font-mono text-[10px] uppercase transition-colors',
+                          'cursor-pointer rounded-[4px] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase transition-colors',
                           range === r
                             ? 'bg-[#f5b82e]/[0.18] text-[#ffe082]'
-                            : 'text-[#71717a] hover:text-[#e4e4e7]',
+                            : 'text-[#9ca3af] hover:text-white',
                         )}
                       >
                         {r}
@@ -429,11 +429,12 @@ export function OverviewPreview({
                         />
                         <text
                           x={PAD_L - 8}
-                          y={y + 3}
+                          y={y + 3.5}
                           textAnchor="end"
-                          fill="#52525b"
+                          fill="#8b8b95"
                           fontFamily="var(--font-mono)"
-                          fontSize="9"
+                          fontSize="10.5"
+                          fontWeight="500"
                         >
                           {tick.label}
                         </text>
@@ -449,9 +450,10 @@ export function OverviewPreview({
                         x={x}
                         y={H - 6}
                         textAnchor="middle"
-                        fill="#52525b"
+                        fill="#8b8b95"
                         fontFamily="var(--font-mono)"
-                        fontSize="9"
+                        fontSize="10.5"
+                        fontWeight="500"
                       >
                         {lbl}
                       </text>
@@ -534,7 +536,7 @@ export function OverviewPreview({
                       <strong className="text-white">{fmtMs(activeP95.ms)}</strong>
                     </div>
                     {activeP95.ms >= 1000 && (
-                      <div className="mt-1.5 border-t border-white/[0.06] pt-1 text-[9.5px] text-[#f87171]">
+                      <div className="mt-1.5 border-t border-white/[0.06] pt-1 text-[11px] font-medium text-[#fca5a5]">
                         504 upstream gateway spike
                       </div>
                     )}
@@ -545,16 +547,16 @@ export function OverviewPreview({
               {/* 3-Column Footer Stats */}
               <div className="grid grid-cols-3 gap-px border-t border-[#1c1c22] bg-[#1c1c22] font-mono">
                 <div className="bg-[#0b0b0e] px-4 py-2.5">
-                  <div className="text-[9px] tracking-[0.08em] text-[#52525b]">AVG NOW</div>
-                  <div className="mt-0.5 text-[13px] font-semibold text-white">{chartData.avgNow}</div>
+                  <div className="text-[11px] font-semibold tracking-[0.05em] text-[#8b8b95]">AVG NOW</div>
+                  <div className="mt-0.5 text-[14px] font-semibold text-white">{chartData.avgNow}</div>
                 </div>
                 <div className="bg-[#0b0b0e] px-4 py-2.5">
-                  <div className="text-[9px] tracking-[0.08em] text-[#52525b]">PEAK P95</div>
-                  <div className="mt-0.5 text-[13px] font-semibold text-[#ffe082]">{chartData.peakP95}</div>
+                  <div className="text-[11px] font-semibold tracking-[0.05em] text-[#8b8b95]">PEAK P95</div>
+                  <div className="mt-0.5 text-[14px] font-semibold text-[#ffe082]">{chartData.peakP95}</div>
                 </div>
                 <div className="bg-[#0b0b0e] px-4 py-2.5">
-                  <div className="text-[9px] tracking-[0.08em] text-[#52525b]">WINDOW</div>
-                  <div className="mt-0.5 text-[13px] font-semibold text-white">{chartData.window}</div>
+                  <div className="text-[11px] font-semibold tracking-[0.05em] text-[#8b8b95]">WINDOW</div>
+                  <div className="mt-0.5 text-[14px] font-semibold text-white">{chartData.window}</div>
                 </div>
               </div>
             </div>
@@ -565,12 +567,12 @@ export function OverviewPreview({
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[8px] border border-[#1c1c22] bg-[#0b0b0e]">
               <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#1c1c22] px-4 py-3">
                 <div>
-                  <h4 className="text-[14px] font-semibold text-white">Monitors</h4>
-                  <p className="text-[11px] text-[#71717a]">
+                  <h4 className="text-[14.5px] font-semibold text-white">Monitors</h4>
+                  <p className="text-[12px] text-[#9ca3af]">
                     Search the fleet, filter by status or probe type, and act without leaving the page.
                   </p>
                 </div>
-                <span className="font-mono text-[10px] tracking-[0.08em] text-[#71717a]">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.05em] text-[#9ca3af]">
                   {filteredMonitors.length} OF {monitors.length}
                 </span>
               </div>
@@ -582,13 +584,13 @@ export function OverviewPreview({
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter by name or URL..."
                   aria-label="Filter monitors by name or URL"
-                  className="min-w-[180px] flex-1 rounded-[6px] border border-[#272730] bg-[#0f0f14] px-2.5 py-1 text-[11.5px] text-[#f4f4f5] placeholder-[#52525b] outline-none focus:border-[#f5b82e]/50"
+                  className="min-w-[180px] flex-1 rounded-[6px] border border-[#272730] bg-[#0f0f14] px-2.5 py-1.5 text-[12px] text-[#f4f4f5] placeholder-[#71717a] outline-none focus:border-[#f5b82e]/50"
                 />
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value as MonitorFilterStatus)}
                   aria-label="Filter by status"
-                  className="rounded-[6px] border border-[#272730] bg-[#0f0f14] px-2 py-1 text-[11px] text-[#d4d4d8] outline-none focus:border-[#f5b82e]/50"
+                  className="rounded-[6px] border border-[#272730] bg-[#0f0f14] px-2.5 py-1.5 text-[12px] text-[#e4e4e7] outline-none focus:border-[#f5b82e]/50"
                 >
                   <option value="all">All statuses</option>
                   <option value="CONFIRMED_DOWN">Confirmed Down</option>
@@ -600,7 +602,7 @@ export function OverviewPreview({
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value as 'all' | 'HTTP' | 'API' | 'PING')}
                   aria-label="Filter by probe type"
-                  className="rounded-[6px] border border-[#272730] bg-[#0f0f14] px-2 py-1 text-[11px] text-[#d4d4d8] outline-none focus:border-[#f5b82e]/50"
+                  className="rounded-[6px] border border-[#272730] bg-[#0f0f14] px-2.5 py-1.5 text-[12px] text-[#e4e4e7] outline-none focus:border-[#f5b82e]/50"
                 >
                   <option value="all">All types</option>
                   <option value="HTTP">HTTP</option>
@@ -610,29 +612,29 @@ export function OverviewPreview({
               </div>
 
               <div className="pw-cp-scroll min-h-0 flex-1 overflow-auto">
-                <table className="w-full border-collapse text-left text-[11.5px]">
+                <table className="w-full border-collapse text-left text-[12px]">
                   <thead className="sticky top-0 z-10 bg-[#0b0b0e]">
-                    <tr className="border-b border-[#1c1c22] font-mono text-[9.5px] tracking-[0.08em] text-[#52525b]">
-                      <th className="px-4 py-2 font-medium">MONITOR</th>
-                      <th className="px-3 py-2 font-medium">STATUS</th>
-                      <th className="px-3 py-2 font-medium">TYPE</th>
-                      <th className="px-3 py-2 font-medium">INTERVAL</th>
-                      <th className="px-3 py-2 font-medium">LATEST</th>
-                      <th className="px-3 py-2 font-medium">CODE</th>
-                      <th className="px-3 py-2 font-medium">UPTIME</th>
-                      <th className="px-4 py-2 text-right font-medium">ACTION</th>
+                    <tr className="border-b border-[#1c1c22] font-mono text-[11px] font-semibold tracking-[0.04em] text-[#8b8b95]">
+                      <th className="px-4 py-2.5 font-semibold">MONITOR</th>
+                      <th className="px-3 py-2.5 font-semibold">STATUS</th>
+                      <th className="px-3 py-2.5 font-semibold">TYPE</th>
+                      <th className="px-3 py-2.5 font-semibold">INTERVAL</th>
+                      <th className="px-3 py-2.5 font-semibold">LATEST</th>
+                      <th className="px-3 py-2.5 font-semibold">CODE</th>
+                      <th className="px-3 py-2.5 font-semibold">UPTIME</th>
+                      <th className="px-4 py-2.5 text-right font-semibold">ACTION</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredMonitors.map((m) => {
                       const badge =
                         m.status === 'CONFIRMED_DOWN'
-                          ? 'border-[#f87171]/30 bg-[#f87171]/10 text-[#f87171]'
+                          ? 'border-[#f87171]/35 bg-[#f87171]/12 text-[#fca5a5]'
                           : m.status === 'SUSPECTED_DOWN'
-                            ? 'border-[#f5b82e]/35 bg-[#f5b82e]/10 text-[#ffe082]'
+                            ? 'border-[#f5b82e]/40 bg-[#f5b82e]/12 text-[#ffe082]'
                             : m.status === 'PAUSED'
-                              ? 'border-[#272730] bg-white/[0.03] text-[#71717a]'
-                              : 'border-[#34d399]/25 bg-[#34d399]/10 text-[#34d399]'
+                              ? 'border-[#33333e] bg-white/[0.04] text-[#a1a1aa]'
+                              : 'border-[#34d399]/30 bg-[#34d399]/12 text-[#6ee7b7]'
                       const dot =
                         m.status === 'CONFIRMED_DOWN'
                           ? 'crimson'
@@ -647,15 +649,15 @@ export function OverviewPreview({
                           className="border-b border-[#1c1c22]/80 last:border-b-0 hover:bg-[#13131a]"
                         >
                           <td className="px-4 py-2.5">
-                            <div className="font-medium text-[#f4f4f5]">{m.name}</div>
-                            <div className="max-w-[200px] truncate font-mono text-[10px] text-[#52525b]">
+                            <div className="font-semibold text-[#f4f4f5]">{m.name}</div>
+                            <div className="max-w-[200px] truncate font-mono text-[11px] text-[#8b8b95]">
                               {m.url}
                             </div>
                           </td>
                           <td className="px-3 py-2.5">
                             <span
                               className={cn(
-                                'inline-flex items-center gap-1.5 rounded-[4px] border px-1.5 py-0.5 font-mono text-[9.5px] font-medium whitespace-nowrap',
+                                'inline-flex items-center gap-1.5 rounded-[4px] border px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tracking-[0.02em] whitespace-nowrap',
                                 badge,
                               )}
                             >
@@ -663,20 +665,20 @@ export function OverviewPreview({
                               {m.status === 'OPERATIONAL' ? 'UP' : m.status}
                             </span>
                           </td>
-                          <td className="px-3 py-2.5 font-mono text-[10px] text-[#a1a1aa]">{m.type}</td>
-                          <td className="px-3 py-2.5 font-mono text-[10.5px] text-[#71717a]">{m.interval}</td>
-                          <td className="tabular px-3 py-2.5 font-mono text-[10.5px] text-[#d4d4d8]">
+                          <td className="px-3 py-2.5 font-mono text-[11px] font-medium text-[#b4b4bd]">{m.type}</td>
+                          <td className="px-3 py-2.5 font-mono text-[11.5px] text-[#9ca3af]">{m.interval}</td>
+                          <td className="tabular px-3 py-2.5 font-mono text-[11.5px] font-medium text-[#e4e4e7]">
                             {m.latency}
                           </td>
                           <td
                             className={cn(
-                              'tabular px-3 py-2.5 font-mono text-[10.5px]',
-                              m.code.startsWith('5') ? 'text-[#f87171]' : 'text-[#a1a1aa]',
+                              'tabular px-3 py-2.5 font-mono text-[11.5px] font-semibold',
+                              m.code.startsWith('5') ? 'text-[#fca5a5]' : 'text-[#b4b4bd]',
                             )}
                           >
                             {m.code}
                           </td>
-                          <td className="tabular px-3 py-2.5 font-mono text-[10.5px] text-[#d4d4d8]">
+                          <td className="tabular px-3 py-2.5 font-mono text-[11.5px] font-medium text-[#e4e4e7]">
                             {m.uptime}
                           </td>
                           <td className="px-4 py-2.5 text-right">
@@ -699,7 +701,7 @@ export function OverviewPreview({
                                     : `Paused ${m.name}`,
                                 )
                               }}
-                              className="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-[#272730] bg-white/[0.02] px-2 py-0.5 font-mono text-[10px] text-[#a1a1aa] transition-colors hover:border-[#f5b82e]/40 hover:text-white"
+                              className="inline-flex cursor-pointer items-center gap-1 rounded-[5px] border border-[#2d2d38] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] font-medium text-[#d4d4d8] transition-colors hover:border-[#f5b82e]/45 hover:text-white"
                             >
                               {m.status === 'PAUSED' ? (
                                 <>

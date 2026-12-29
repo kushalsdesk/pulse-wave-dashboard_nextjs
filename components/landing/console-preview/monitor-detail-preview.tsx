@@ -76,7 +76,7 @@ const BULLETS: PreviewBullet[] = [
 
 const W = 820
 const H = 166
-const PAD_L = 48
+const PAD_L = 54
 const PAD_R = 14
 const PAD_T = 14
 const PAD_B = 24
@@ -219,28 +219,28 @@ export function MonitorDetailPreview() {
                   <h4 className="text-[16px] font-semibold tracking-[-0.015em] text-white">Checkout Flow</h4>
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-[4px] border px-1.5 py-0.5 font-mono text-[9.5px] font-medium',
+                      'inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 font-mono text-[10.5px] font-semibold tracking-[0.02em]',
                       paused
-                        ? 'border-[#272730] bg-white/[0.04] text-[#a1a1aa]'
-                        : 'border-[#f87171]/30 bg-[#f87171]/10 text-[#f87171]',
+                        ? 'border-[#33333e] bg-white/[0.04] text-[#b4b4bd]'
+                        : 'border-[#f87171]/35 bg-[#f87171]/12 text-[#fca5a5]',
                     )}
                   >
                     {!paused && <span className="pw-cp-dot crimson" aria-hidden="true" />}
                     {paused ? 'PAUSED' : 'CONFIRMED_DOWN'}
                   </span>
-                  <span className="rounded-[4px] border border-[#272730] bg-[#0f0f14] px-1.5 py-0.5 font-mono text-[9.5px] text-[#a1a1aa]">
+                  <span className="rounded-[4px] border border-[#2d2d38] bg-[#0f0f14] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#d4d4d8]">
                     HTTP
                   </span>
-                  <span className="rounded-[4px] border border-[#272730] bg-[#0f0f14] px-1.5 py-0.5 font-mono text-[9.5px] text-[#71717a]">
+                  <span className="rounded-[4px] border border-[#2d2d38] bg-[#0f0f14] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#a1a1aa]">
                     60s
                   </span>
-                  <span className="rounded-[4px] border border-[#f5b82e]/30 bg-[#f5b82e]/10 px-1.5 py-0.5 font-mono text-[9.5px] text-[#ffe082]">
+                  <span className="rounded-[4px] border border-[#f5b82e]/35 bg-[#f5b82e]/12 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#ffe082]">
                     14 consecutive failures
                   </span>
                 </div>
-                <div className="mt-1.5 flex items-center gap-1.5 font-mono text-[11px] text-[#71717a]">
+                <div className="mt-1.5 flex items-center gap-1.5 font-mono text-[11.5px] text-[#9ca3af]">
                   <span>https://shop.pulsewave.dev/checkout</span>
-                  <ExternalLinkIcon className="size-3 text-[#52525b]" aria-hidden="true" />
+                  <ExternalLinkIcon className="size-3.5 text-[#71717a]" aria-hidden="true" />
                 </div>
               </div>
 
@@ -266,17 +266,17 @@ export function MonitorDetailPreview() {
                       showToast(`Probe completed · 504 ETIMEDOUT (${fmtMs(nextMs)})`)
                     }, 650)
                   }}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#f5b82e]/40 bg-[#f5b82e]/10 px-2.5 py-1 font-mono text-[10.5px] font-medium text-[#ffe082] transition-colors hover:bg-[#f5b82e]/20 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#f5b82e]/45 bg-[#f5b82e]/12 px-3 py-1.5 font-mono text-[11.5px] font-semibold text-[#ffe082] transition-colors hover:bg-[#f5b82e]/22 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <ZapIcon className="size-3" aria-hidden="true" />
+                  <ZapIcon className="size-3.5" aria-hidden="true" />
                   <span>{probing ? 'Probing...' : 'Run check'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => showToast('Open /console/monitors/checkout-flow to edit configuration')}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#272730] bg-white/[0.02] px-2.5 py-1 font-mono text-[10.5px] text-[#a1a1aa] transition-colors hover:text-white"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#2d2d38] bg-white/[0.03] px-3 py-1.5 font-mono text-[11.5px] font-medium text-[#d4d4d8] transition-colors hover:text-white"
                 >
-                  <Edit3Icon className="size-3" aria-hidden="true" />
+                  <Edit3Icon className="size-3.5" aria-hidden="true" />
                   <span>Edit</span>
                 </button>
                 <button
@@ -286,7 +286,7 @@ export function MonitorDetailPreview() {
                     setPaused(next)
                     showToast(next ? 'Paused Checkout Flow scheduler' : 'Resumed Checkout Flow scheduler')
                   }}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#272730] bg-white/[0.02] px-2.5 py-1 font-mono text-[10.5px] text-[#a1a1aa] transition-colors hover:text-white"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#2d2d38] bg-white/[0.03] px-3 py-1.5 font-mono text-[11.5px] font-medium text-[#d4d4d8] transition-colors hover:text-white"
                 >
                   {paused ? (
                     <>
@@ -309,12 +309,16 @@ export function MonitorDetailPreview() {
             <div className="overflow-hidden rounded-[8px] border border-[#1c1c22] bg-[#0b0b0e]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1c1c22] px-4 py-3">
                 <div>
-                  <div className="font-mono text-[9.5px] tracking-[0.08em] text-[#f5b82e]">RESPONSE TIME</div>
-                  <p className="mt-0.5 text-[11px] text-[#71717a]">
+                  <div className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#f5b82e]">
+                    RESPONSE TIME
+                  </div>
+                  <p className="mt-0.5 text-[12px] text-[#9ca3af]">
                     {samples.length} recent probes on a log scale. Hover any point for its HTTP status code.
                   </p>
                 </div>
-                <span className="font-mono text-[10px] text-[#52525b]">responseTimeMs · checkedAt</span>
+                <span className="font-mono text-[11px] font-medium text-[#8b8b95]">
+                  responseTimeMs · checkedAt
+                </span>
               </div>
 
               <div
@@ -358,11 +362,12 @@ export function MonitorDetailPreview() {
                         />
                         <text
                           x={PAD_L - 8}
-                          y={y + 3}
+                          y={y + 3.5}
                           textAnchor="end"
-                          fill="#52525b"
+                          fill="#8b8b95"
                           fontFamily="var(--font-mono)"
-                          fontSize="9"
+                          fontSize="10.5"
+                          fontWeight="500"
                         >
                           {tick.label}
                         </text>
@@ -433,9 +438,10 @@ export function MonitorDetailPreview() {
                         x={p.x}
                         y={H - 5}
                         textAnchor="middle"
-                        fill="#52525b"
+                        fill="#8b8b95"
                         fontFamily="var(--font-mono)"
-                        fontSize="9"
+                        fontSize="10.5"
+                        fontWeight="500"
                       >
                         {p.sample.time}
                       </text>
@@ -465,7 +471,7 @@ export function MonitorDetailPreview() {
                       </strong>
                     </div>
                     {active.sample.error && (
-                      <div className="mt-1 border-t border-white/[0.06] pt-1 text-[9.5px] text-[#f87171]">
+                      <div className="mt-1 border-t border-white/[0.06] pt-1 text-[11px] font-medium text-[#fca5a5]">
                         {active.sample.error}
                       </div>
                     )}
@@ -491,12 +497,12 @@ export function MonitorDetailPreview() {
                     type="button"
                     onClick={() => setTab(item.id)}
                     className={cn(
-                      'relative inline-flex cursor-pointer items-center gap-2 px-3 py-2.5 text-[11.5px] font-medium transition-colors',
-                      tab === item.id ? 'text-[#ffe082]' : 'text-[#71717a] hover:text-[#d4d4d8]',
+                      'relative inline-flex cursor-pointer items-center gap-2 px-3 py-2.5 text-[12px] font-semibold transition-colors',
+                      tab === item.id ? 'text-[#ffe082]' : 'text-[#9ca3af] hover:text-white',
                     )}
                   >
                     <span>{item.label}</span>
-                    <span className="rounded-[4px] bg-white/[0.05] px-1.5 font-mono text-[9.5px] text-[#a1a1aa]">
+                    <span className="rounded-[4px] bg-white/[0.07] px-1.5 font-mono text-[11px] font-medium text-[#d4d4d8]">
                       {item.count}
                     </span>
                     {tab === item.id && (
@@ -508,14 +514,14 @@ export function MonitorDetailPreview() {
 
               {tab === 'checks' && (
                 <div className="pw-cp-scroll min-h-0 flex-1 overflow-auto">
-                  <table className="w-full border-collapse text-left font-mono text-[10.5px]">
+                  <table className="w-full border-collapse text-left font-mono text-[11.5px]">
                     <thead className="sticky top-0 z-10 bg-[#0b0b0e]">
-                      <tr className="border-b border-[#1c1c22] text-[9.5px] tracking-[0.08em] text-[#52525b]">
-                        <th className="px-4 py-2 font-medium">CHECKED AT</th>
-                        <th className="px-3 py-2 font-medium">STATE</th>
-                        <th className="px-3 py-2 font-medium">CODE</th>
-                        <th className="px-3 py-2 font-medium">LATENCY</th>
-                        <th className="px-4 py-2 font-medium">ERROR</th>
+                      <tr className="border-b border-[#1c1c22] text-[11px] font-semibold tracking-[0.04em] text-[#8b8b95]">
+                        <th className="px-4 py-2.5 font-semibold">CHECKED AT</th>
+                        <th className="px-3 py-2.5 font-semibold">STATE</th>
+                        <th className="px-3 py-2.5 font-semibold">CODE</th>
+                        <th className="px-3 py-2.5 font-semibold">LATENCY</th>
+                        <th className="px-4 py-2.5 font-semibold">ERROR</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -524,24 +530,24 @@ export function MonitorDetailPreview() {
                         .slice(0, 5)
                         .map((s, idx) => (
                           <tr key={`${s.time}-${idx}`} className="border-b border-[#1c1c22]/80 last:border-b-0">
-                            <td className="px-4 py-2 text-[#a1a1aa]">Dec 27, {s.time} UTC</td>
+                            <td className="px-4 py-2 text-[#b4b4bd]">Dec 27, {s.time} UTC</td>
                             <td className="px-3 py-2">
                               <span
                                 className={cn(
-                                  'rounded-[4px] border px-1.5 py-0.5 text-[9px]',
+                                  'rounded-[4px] border px-1.5 py-0.5 text-[10.5px] font-semibold',
                                   s.isUp
-                                    ? 'border-[#34d399]/25 bg-[#34d399]/10 text-[#34d399]'
-                                    : 'border-[#f87171]/30 bg-[#f87171]/10 text-[#f87171]',
+                                    ? 'border-[#34d399]/30 bg-[#34d399]/12 text-[#6ee7b7]'
+                                    : 'border-[#f87171]/35 bg-[#f87171]/12 text-[#fca5a5]',
                                 )}
                               >
                                 {s.isUp ? 'UP' : 'DOWN'}
                               </span>
                             </td>
-                            <td className={cn('px-3 py-2', s.isUp ? 'text-[#34d399]' : 'text-[#f87171]')}>
+                            <td className={cn('px-3 py-2 font-semibold', s.isUp ? 'text-[#6ee7b7]' : 'text-[#fca5a5]')}>
                               {s.code ?? '—'}
                             </td>
-                            <td className="tabular px-3 py-2 text-[#d4d4d8]">{fmtMs(s.ms)}</td>
-                            <td className="px-4 py-2 text-[#71717a]">{s.error ?? '—'}</td>
+                            <td className="tabular px-3 py-2 font-medium text-[#e4e4e7]">{fmtMs(s.ms)}</td>
+                            <td className="px-4 py-2 text-[#9ca3af]">{s.error ?? '—'}</td>
                           </tr>
                         ))}
                     </tbody>
@@ -557,22 +563,24 @@ export function MonitorDetailPreview() {
                         <div className="flex items-center gap-2">
                           <span
                             className={cn(
-                              'rounded-[4px] border px-1.5 py-0.5 font-mono text-[9.5px] font-medium',
+                              'rounded-[4px] border px-1.5 py-0.5 font-mono text-[10.5px] font-semibold',
                               inc.status === 'CONFIRMED_DOWN'
-                                ? 'border-[#f87171]/30 bg-[#f87171]/10 text-[#f87171]'
-                                : 'border-[#34d399]/25 bg-[#34d399]/10 text-[#34d399]',
+                                ? 'border-[#f87171]/35 bg-[#f87171]/12 text-[#fca5a5]'
+                                : 'border-[#34d399]/30 bg-[#34d399]/12 text-[#6ee7b7]',
                             )}
                           >
                             {inc.status}
                           </span>
-                          <span className="font-mono text-[10px] text-[#71717a]">
+                          <span className="font-mono text-[11px] font-medium text-[#9ca3af]">
                             {inc.failures} failures
                           </span>
                         </div>
-                        <span className="tabular font-mono text-[10.5px] text-[#a1a1aa]">{inc.duration}</span>
+                        <span className="tabular font-mono text-[11.5px] font-medium text-[#b4b4bd]">
+                          {inc.duration}
+                        </span>
                       </div>
-                      <p className="mt-1.5 text-[12px] text-[#d4d4d8]">{inc.cause}</p>
-                      <div className="mt-1 flex gap-4 font-mono text-[9.5px] text-[#52525b]">
+                      <p className="mt-1.5 text-[12.5px] text-[#e4e4e7]">{inc.cause}</p>
+                      <div className="mt-1 flex gap-4 font-mono text-[11px] text-[#8b8b95]">
                         <span>STARTED {inc.started}</span>
                         <span>RESOLVED {inc.resolved}</span>
                       </div>
@@ -594,11 +602,11 @@ export function MonitorDetailPreview() {
                           )}
                         </span>
                         <div className="min-w-0">
-                          <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#a1a1aa]">
+                          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#b4b4bd]">
                             <span>{ch.type}</span>
-                            <BellIcon className="size-2.5 text-[#52525b]" aria-hidden="true" />
+                            <BellIcon className="size-3 text-[#71717a]" aria-hidden="true" />
                           </div>
-                          <div className="max-w-[360px] truncate font-mono text-[11px] text-[#f4f4f5]">
+                          <div className="max-w-[360px] truncate font-mono text-[11.5px] text-[#f4f4f5]">
                             {ch.dest}
                           </div>
                         </div>

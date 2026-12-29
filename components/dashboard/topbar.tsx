@@ -10,14 +10,14 @@ import { useUiStore } from '@/lib/stores/ui-store'
 
 export function LiveStreamPill() {
   return (
-    <span className="hidden items-center gap-2 font-mono text-[12px] leading-4 tracking-[0.3px] uppercase xl:inline-flex">
+    <span className="hidden items-center gap-2 rounded-[6px] border border-success/25 bg-success/[0.07] px-2.5 py-1.5 font-mono text-[11px] leading-4 font-medium tracking-[0.04em] uppercase xl:inline-flex">
       <span className="relative flex size-1.5">
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60 motion-reduce:hidden" />
         <span className="relative inline-flex size-1.5 rounded-full bg-success" />
       </span>
-      <span className="text-ink-subtle">Live stream</span>
-      <span className="text-ink-subtle/70">/</span>
-      <span className="text-success">Connected</span>
+      <span className="text-ink-muted">Live stream</span>
+      <span className="text-ink-subtle">/</span>
+      <span className="font-semibold text-success">Connected</span>
     </span>
   )
 }
@@ -109,7 +109,11 @@ export function Topbar() {
           <LiveStreamPill />
           <ThemeToggle />
 
-          <Button size="sm" onClick={openCreateMonitor} className="h-9 px-3.5 text-sm">
+          <Button
+            size="sm"
+            onClick={openCreateMonitor}
+            className="h-9 bg-gradient-to-br from-[#ffe082] to-[#f5b82e] px-3.5 text-sm font-semibold text-[#0b0904] shadow-none hover:opacity-90"
+          >
             <PlusIcon />
             <span className="hidden sm:inline">New monitor</span>
             <span className="sm:hidden">New</span>

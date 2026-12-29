@@ -1,5 +1,6 @@
 import { CheckCircle2Icon, GaugeIcon, RadarIcon, TriangleAlertIcon, type LucideIcon } from 'lucide-react'
 import type { OverviewKpis } from '@/lib/store'
+import { cn } from '@/lib/utils'
 
 interface KpiCellProps {
   label: string
@@ -7,22 +8,41 @@ interface KpiCellProps {
   unit?: string
   hint: string
   icon: LucideIcon
+  iconClassName?: string
+  valueClassName?: string
+  cellClassName?: string
 }
 
-function KpiCell({ label, value, unit, hint, icon: Icon }: KpiCellProps) {
+function KpiCell({
+  label,
+  value,
+  unit,
+  hint,
+  icon: Icon,
+  iconClassName,
+  valueClassName,
+  cellClassName,
+}: KpiCellProps) {
   return (
-    <article className="bg-background p-6 sm:p-7">
+    <article className={cn('bg-background p-5 sm:p-6', cellClassName)}>
       <div className="flex items-start justify-between gap-3">
-        <h3 className="eyebrow text-ink-subtle">{label}</h3>
-        <Icon className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+        <h3 className="font-mono text-[11px] leading-4 font-semibold tracking-[0.06em] text-ink-muted uppercase">
+          {label}
+        </h3>
+        <Icon className={cn('size-4 shrink-0 text-ink-muted', iconClassName)} aria-hidden="true" />
       </div>
-      <p className="mt-6 flex items-baseline gap-1.5">
-        <span className="font-display text-[40px] leading-none font-medium tracking-[-0.03em] tabular-nums">
+      <p className="mt-5 flex items-baseline gap-1.5">
+        <span
+          className={cn(
+            'font-display text-[38px] leading-none font-semibold tracking-[-0.03em] tabular-nums',
+            valueClassName,
+          )}
+        >
           {value}
         </span>
-        {unit && <span className="text-sm text-ink-muted">{unit}</span>}
+        {unit && <span className="font-mono text-sm font-medium text-ink-muted">{unit}</span>}
       </p>
-      <p className="mt-3 text-sm leading-6 text-ink-muted">{hint}</p>
+      <p className="mt-2.5 text-[13.5px] leading-5 text-ink-muted">{hint}</p>
     </article>
   )
 }
@@ -36,7 +56,7 @@ export function KpiCards({ kpis }: { kpis: OverviewKpis }) {
   return (
     <section
       aria-label="Fleet summary"
-      className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 xl:grid-cols-4"
+      className="grid grid-cols-1 gap-px overflow-hidden rounded-[10px] border border-border bg-border sm:grid-cols-2 xl:grid-cols-4"
     >
       <KpiCell
         label="Total monitors"
@@ -54,6 +74,7 @@ export function KpiCards({ kpis }: { kpis: OverviewKpis }) {
         unit={`of ${kpis.total}`}
         hint={`${healthyPct}% of the fleet answering with a 2xx response`}
         icon={CheckCircle2Icon}
+        iconClassName="text-success"
       />
       <KpiCell
         label="Active outages"
@@ -62,6 +83,9 @@ export function KpiCards({ kpis }: { kpis: OverviewKpis }) {
           kpis.activeOutages > 0 ? 'Suspected and confirmed incidents need triage' : 'No suspected or confirmed outages'
         }
         icon={TriangleAlertIcon}
+        iconClassName={kpis.activeOutages > 0 ? 'text-danger' : 'text-ink-muted'}
+        valueClassName={kpis.activeOutages > 0 ? 'text-danger' : undefined}
+        cellClassName={kpis.activeOutages > 0 ? 'pw-dash-outage-glow' : undefined}
       />
       <KpiCell
         label="Avg response time"

@@ -264,9 +264,11 @@ export function IncidentsPreview() {
           {/* Header & Tabs */}
           <div className="flex shrink-0 flex-wrap items-end justify-between gap-3 border-b border-[#1c1c22] px-4 py-4">
             <div>
-              <div className="font-mono text-[9.5px] tracking-[0.1em] text-[#fbbf24]">TIMELINE</div>
-              <h4 className="mt-0.5 text-[15px] font-semibold text-white">Incident timeline</h4>
-              <p className="mt-0.5 text-[11.5px] text-[#71717a]">
+              <div className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#fbbf24]">
+                TIMELINE
+              </div>
+              <h4 className="mt-0.5 text-[15.5px] font-semibold text-white">Incident timeline</h4>
+              <p className="mt-0.5 text-[12px] text-[#9ca3af]">
                 Every state change across the fleet, newest first, with root cause and recovery time.
               </p>
             </div>
@@ -294,14 +296,14 @@ export function IncidentsPreview() {
                   aria-selected={filter === tab.id}
                   onClick={() => setFilter(tab.id)}
                   className={cn(
-                    'inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] px-2.5 py-1 text-[11px] font-medium transition-colors',
+                    'inline-flex cursor-pointer items-center gap-1.5 rounded-[5px] px-2.5 py-1 text-[11.5px] font-semibold transition-colors',
                     filter === tab.id
-                      ? 'bg-[#f5b82e]/[0.16] text-[#ffe082]'
-                      : 'text-[#71717a] hover:text-[#e4e4e7]',
+                      ? 'bg-[#f5b82e]/[0.18] text-[#ffe082]'
+                      : 'text-[#9ca3af] hover:text-white',
                   )}
                 >
                   <span>{tab.label}</span>
-                  <span className="tabular font-mono text-[9.5px] opacity-80">{tab.count}</span>
+                  <span className="tabular font-mono text-[11px] opacity-85">{tab.count}</span>
                 </button>
               ))}
             </div>
@@ -330,7 +332,7 @@ export function IncidentsPreview() {
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1.5 rounded-[4px] border px-1.5 py-0.5 font-mono text-[9.5px] font-medium',
+                          'inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 font-mono text-[10.5px] font-semibold tracking-[0.02em]',
                           badgeClass,
                         )}
                       >
@@ -345,31 +347,31 @@ export function IncidentsPreview() {
                         )}
                         {inc.statusLabel}
                       </span>
-                      <span className="text-[12.5px] font-semibold text-[#f4f4f5]">{inc.service}</span>
-                      <span className="rounded-[4px] border border-white/[0.08] bg-white/[0.025] px-1.5 py-px font-mono text-[10px] text-[#71717a]">
+                      <span className="text-[13px] font-semibold text-[#f4f4f5]">{inc.service}</span>
+                      <span className="rounded-[4px] border border-white/[0.1] bg-white/[0.035] px-1.5 py-px font-mono text-[11px] font-medium text-[#b4b4bd]">
                         {inc.failures} failures
                       </span>
                     </div>
-                    <span className="tabular font-mono text-[10.5px] text-[#a1a1aa]">
+                    <span className="tabular font-mono text-[11.5px] font-semibold text-[#d4d4d8]">
                       {inc.ongoing ? formatElapsed(inc.initialElapsedSec + tick) : inc.durationStatic}
                     </span>
                   </div>
 
-                  <p className="mt-1.5 text-[12px] leading-[1.45] text-[#d4d4d8]">{inc.cause}</p>
+                  <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[#e4e4e7]">{inc.cause}</p>
 
                   {/* UTC Stamps Row */}
                   <div
                     className={cn(
-                      'mt-2 -mx-1.5 flex flex-wrap items-center justify-between gap-2 rounded-[5px] border border-transparent px-1.5 py-1 font-mono text-[10px] text-[#52525b] transition-colors',
+                      'mt-2 -mx-1.5 flex flex-wrap items-center justify-between gap-2 rounded-[5px] border border-transparent px-1.5 py-1 font-mono text-[11px] text-[#8b8b95] transition-colors',
                       spotlight === 'stamps' && 'pw-cp-stamps-spotlit',
                     )}
                   >
-                    <div className="flex flex-wrap items-center gap-3.5">
+                    <div className="flex flex-wrap items-center gap-4">
                       <span>
-                        STARTED <strong className="font-medium text-[#a1a1aa]">{inc.started}</strong>
+                        STARTED <strong className="font-semibold text-[#d4d4d8]">{inc.started}</strong>
                       </span>
                       <span>
-                        RESOLVED <strong className="font-medium text-[#a1a1aa]">{inc.resolved}</strong>
+                        RESOLVED <strong className="font-semibold text-[#d4d4d8]">{inc.resolved}</strong>
                       </span>
                     </div>
 
@@ -380,7 +382,7 @@ export function IncidentsPreview() {
                         void copyStamp(inc, showToast)
                       }}
                       className={cn(
-                        'inline-flex cursor-pointer items-center gap-1 rounded-[4px] border border-white/[0.14] bg-white/[0.03] px-1.5 py-0.5 font-mono text-[9.5px] text-[#a1a1aa] transition-all hover:border-[#f5b82e]/60 hover:bg-[#f5b82e]/10 hover:text-[#ffe082]',
+                        'inline-flex cursor-pointer items-center gap-1 rounded-[4px] border border-white/[0.16] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] font-medium text-[#d4d4d8] transition-all hover:border-[#f5b82e]/60 hover:bg-[#f5b82e]/12 hover:text-[#ffe082]',
                         spotlight === 'stamps' || copiedId === inc.id
                           ? 'opacity-100'
                           : 'opacity-0 group-hover:opacity-100',
@@ -388,12 +390,12 @@ export function IncidentsPreview() {
                     >
                       {copiedId === inc.id ? (
                         <>
-                          <CheckIcon className="size-2.5 text-[#34d399]" aria-hidden="true" />
+                          <CheckIcon className="size-3 text-[#34d399]" aria-hidden="true" />
                           Copied
                         </>
                       ) : (
                         <>
-                          <CopyIcon className="size-2.5" aria-hidden="true" />
+                          <CopyIcon className="size-3" aria-hidden="true" />
                           Copy UTC
                         </>
                       )}
@@ -402,16 +404,16 @@ export function IncidentsPreview() {
 
                   {/* Click-to-Inspect Forensic Drawer (typed JSX, zero raw HTML) */}
                   {isExpanded && (
-                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5 rounded-[6px] border border-[#f5b82e]/25 bg-[#08080b] px-3 py-2 font-mono text-[10px]">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5 rounded-[6px] border border-[#f5b82e]/30 bg-[#08080b] px-3 py-2 font-mono text-[11px] font-medium">
                       {inc.steps.map((s, i) => (
                         <span key={s.text} className="inline-flex items-center gap-1.5">
-                          {i > 0 && <span className="text-[#52525b]">→</span>}
+                          {i > 0 && <span className="text-[#71717a]">→</span>}
                           <span
                             className={cn(
                               s.tone === 'gold' && 'text-[#fcd34d]',
-                              s.tone === 'rose' && 'text-[#fb7185]',
-                              s.tone === 'em' && 'text-[#34d399]',
-                              s.tone === 'muted' && 'text-[#a1a1aa]',
+                              s.tone === 'rose' && 'text-[#fca5a5]',
+                              s.tone === 'em' && 'text-[#6ee7b7]',
+                              s.tone === 'muted' && 'text-[#b4b4bd]',
                             )}
                           >
                             {s.text}

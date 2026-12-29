@@ -21,19 +21,19 @@ export function FleetStrip({ kpis, counts }: FleetStripProps) {
   ]
 
   return (
-    <div className="flex items-center gap-4 overflow-hidden border-b border-border pb-4">
-      <span className="flex shrink-0 items-center gap-2 font-mono text-[12px] leading-4 tracking-[0.3px] text-primary uppercase">
+    <div className="flex items-center gap-4 overflow-hidden rounded-[8px] border border-border bg-surface/60 px-4 py-2.5">
+      <span className="flex shrink-0 items-center gap-2 font-mono text-[11px] leading-4 font-semibold tracking-[0.06em] text-primary uppercase">
         <span className="relative flex size-1.5" aria-hidden="true">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
-          <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
+          <span className="relative inline-flex size-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
         </span>
         Telemetry
       </span>
-      <dl className="flex min-w-0 flex-1 items-center gap-x-6 gap-y-1 overflow-x-auto font-mono text-[12px] leading-4 whitespace-nowrap [scrollbar-width:none]">
+      <dl className="flex min-w-0 flex-1 items-center gap-x-6 gap-y-1 overflow-x-auto font-mono text-[11.5px] leading-4 whitespace-nowrap [scrollbar-width:none]">
         {items.map((item) => (
           <div key={item.label} className={cn('flex items-center gap-2', item.wide && 'hidden md:flex')}>
-            <dt className="tracking-[0.3px] text-ink-subtle uppercase">{item.label}</dt>
-            <dd className={cn('text-ink-soft', item.tone)}>{item.value}</dd>
+            <dt className="font-medium tracking-[0.04em] text-ink-muted uppercase">{item.label}</dt>
+            <dd className={cn('font-semibold text-foreground', item.tone)}>{item.value}</dd>
           </div>
         ))}
       </dl>
