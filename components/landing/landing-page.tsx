@@ -1,13 +1,5 @@
 import Link from 'next/link'
-import {
-  ActivityIcon,
-  ArrowRightIcon,
-  BracesIcon,
-  GlobeIcon,
-  MailIcon,
-  WebhookIcon,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowRightIcon } from 'lucide-react'
 import { ObservabilityEngine } from '@/components/landing/observability-engine'
 import { StackMarquee } from '@/components/landing/stack-marquee'
 import { ProbeTabs } from '@/components/landing/probe-tabs'
@@ -15,6 +7,11 @@ import { SiteHeader } from '@/components/landing/site-header'
 import { PlatformFeatures } from '@/components/landing/platform-features'
 import { CtaBanner } from '@/components/landing/cta-banner'
 import { SiteFooter } from '@/components/landing/site-footer'
+import { OverviewPreview } from '@/components/landing/console-preview/overview-preview'
+import { MonitorDetailPreview } from '@/components/landing/console-preview/monitor-detail-preview'
+import { IncidentsPreview } from '@/components/landing/console-preview/incidents-preview'
+import { OnCallQuotes } from '@/components/landing/on-call-quotes'
+import { ProtocolConduit } from '@/components/landing/protocol-conduit'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
@@ -78,94 +75,6 @@ function FrameSection({
     </section>
   )
 }
-
-const QUOTES: { quote: string; name: string; handle: string; initials: string }[] = [
-  {
-    quote:
-      'The ruled overview replaced three tabs of our old dashboard. If an endpoint is down, it is the only thing that glows on the page.',
-    name: 'Alex Morgan',
-    handle: '@alexmorgan · owner',
-    initials: 'AM',
-  },
-  {
-    quote:
-      'Threshold confirmation is the feature I did not know I needed. We stopped paging on single timeouts within the first week.',
-    name: 'Priya Shah',
-    handle: '@priyashah · SRE lead',
-    initials: 'PS',
-  },
-  {
-    quote:
-      'A log-scale latency axis sounds like a detail until you are staring at a 200 ms baseline and a 6 s timeout on the same chart.',
-    name: 'Daniel Okafor',
-    handle: '@danokafor · platform engineer',
-    initials: 'DO',
-  },
-  {
-    quote:
-      'Every incident carries its root cause, failure count and recovery window. Writing the post-mortem takes minutes, not hours.',
-    name: 'Mei Chen',
-    handle: '@meichen · incident commander',
-    initials: 'MC',
-  },
-]
-
-const PROTOCOLS: { label: string; icon: LucideIcon }[] = [
-  { label: 'HTTP', icon: GlobeIcon },
-  { label: 'API', icon: BracesIcon },
-  { label: 'PING', icon: ActivityIcon },
-]
-
-const DESTINATIONS: { label: string; icon: LucideIcon }[] = [
-  { label: 'Webhook', icon: WebhookIcon },
-  { label: 'Email', icon: MailIcon },
-]
-
-const SHOWCASE: {
-  src: string
-  path: string
-  index: string
-  title: string
-  copy: string
-  points: string[]
-}[] = [
-  {
-    src: '/shots/overview.png',
-    path: '/console',
-    index: '01',
-    title: 'Overview',
-    copy: 'The whole fleet on one ruled page: four hairline KPI cells sit above the aggregate latency panel and the monitor explorer.',
-    points: [
-      'KPI cells for monitors, operational count, open outages and average response time',
-      'Aggregate latency on a log scale in 30-minute buckets, with 6h / 12h / 24h range tabs',
-      'Searchable, filterable monitor table with status tags, latest latency and quick actions',
-    ],
-  },
-  {
-    src: '/shots/monitor-detail.png',
-    path: '/console/monitors/checkout-flow',
-    index: '02',
-    title: 'Monitor detail',
-    copy: 'One endpoint, end to end. Identity and controls at the top, the response-time trend beneath, then three underline tabs for the raw evidence.',
-    points: [
-      'Status, protocol and consecutive-failure tags with inline Run check, Edit and Pause controls',
-      'Log-scale response chart whose hover tooltip carries the status code for every probe',
-      'Checks history, incident timeline and alert channels in a single tabbed panel',
-    ],
-  },
-  {
-    src: '/shots/incidents.png',
-    path: '/console/incidents',
-    index: '03',
-    title: 'Incidents',
-    copy: 'A fleet-wide timeline ordered newest first, with status tabs that carry live counts and rows that stay dense enough to scan.',
-    points: [
-      'Filter tabs for All, Confirmed, Suspected and Resolved with counts',
-      'Root cause, failure count and duration on every entry',
-      'UTC start and resolve stamps ready to paste into a post-mortem',
-    ],
-  },
-]
 
 export function LandingPage({ facts }: LandingPageProps) {
   return (
@@ -267,53 +176,10 @@ export function LandingPage({ facts }: LandingPageProps) {
               </p>
             </div>
 
-            <div className="mt-14 flex flex-col gap-16 sm:gap-20">
-              {SHOWCASE.map((shot) => (
-                <article
-                  key={shot.src}
-                  className="grid grid-cols-1 gap-6 border-t border-border pt-8 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10 lg:pt-10"
-                >
-                  <div>
-                    <p className="eyebrow text-primary">{shot.index}</p>
-                    <h3 className="mt-3 font-display text-[24px] leading-[28px] font-medium tracking-[-0.01em]">
-                      {shot.title}
-                    </h3>
-                    <p className="mt-3 text-[15px] leading-[26px] text-ink-muted">{shot.copy}</p>
-                    <ul className="mt-5 flex flex-col gap-2.5">
-                      {shot.points.map((point) => (
-                        <li key={point} className="flex gap-2.5 text-sm leading-6 text-ink-soft">
-                          <span aria-hidden="true" className="mt-[9px] size-1.5 shrink-0 rounded-full bg-primary" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <figure>
-                    <div className="overflow-hidden rounded-[8px] border border-border bg-surface">
-                      <div className="flex h-9 items-center gap-2 border-b border-border px-3">
-                        <span className="flex gap-1.5" aria-hidden="true">
-                          <span className="size-2 rounded-full bg-border" />
-                          <span className="size-2 rounded-full bg-border" />
-                          <span className="size-2 rounded-full bg-border" />
-                        </span>
-                        <span className="ml-2 truncate font-mono text-[11px] text-ink-subtle">
-                          pulsewave.dev{shot.path}
-                        </span>
-                      </div>
-                      <img
-                        src={shot.src}
-                        alt={`PulseWave console — ${shot.title}`}
-                        loading="lazy"
-                        className="block w-full"
-                      />
-                    </div>
-                    <figcaption className="mt-3 font-mono text-[11px] tracking-[0.3px] text-ink-subtle uppercase">
-                      Capture {shot.index} · {shot.title} · 1440px viewport
-                    </figcaption>
-                  </figure>
-                </article>
-              ))}
+            <div className="mt-14 flex flex-col gap-20 border-t border-border pt-10 sm:gap-24 sm:pt-12">
+              <OverviewPreview facts={facts} />
+              <MonitorDetailPreview />
+              <IncidentsPreview />
             </div>
           </div>
         </FrameSection>
@@ -347,74 +213,14 @@ export function LandingPage({ facts }: LandingPageProps) {
           </div>
         </FrameSection>
 
-        {/* ── Quotes masonry (testimonial-card) ─────────────────── */}
+        {/* ── Quotes masonry (2x2 interactive cards) ────────────── */}
         <FrameSection>
-          <div className="px-5 py-20 sm:px-10 sm:py-24">
-            <h2 className="text-center font-display text-[32px] leading-[1.08] font-medium tracking-[-0.022em] sm:text-[40px] sm:leading-[48px] sm:tracking-[-1px]">
-              Notes from the on-call rotation
-            </h2>
-            <p className="mt-3 text-center font-mono text-[12px] tracking-[0.3px] text-ink-subtle uppercase">
-              sample quotes from the demo workspace personas
-            </p>
-
-            <div className="mx-auto mt-12 grid max-w-[1200px] grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-              {QUOTES.map((quote) => (
-                <figure
-                  key={quote.handle}
-                  className="flex h-full flex-col rounded-[8px] border border-border bg-surface p-7"
-                >
-                  <blockquote className="flex-1 text-[16px] leading-[26px] text-ink-soft">“{quote.quote}”</blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3">
-                    <span
-                      className="gold-texture grid size-12 shrink-0 place-items-center rounded-[4px] font-mono text-[13px] font-semibold text-[#1a1204]"
-                      aria-hidden="true"
-                    >
-                      {quote.initials}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block font-mono text-[14px] leading-[20px] text-ink-muted">{quote.name}</span>
-                      <span className="block truncate text-[14px] leading-[20px] text-foreground">{quote.handle}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
+          <OnCallQuotes />
         </FrameSection>
 
-        {/* ── Coverage grid (sponsor-grid analog) ──────────────── */}
+        {/* ── Protocol Conduit (HTTP/API/PING -> 3/3 -> Webhook/Email) */}
         <FrameSection>
-          <div className="mx-auto max-w-[1100px] px-5 py-20 sm:px-10 sm:py-24">
-            <p className="text-center font-mono text-[12px] tracking-[0.3px] text-ink-subtle uppercase">
-              Probe protocols
-            </p>
-            <div className="mt-6 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-3">
-              {PROTOCOLS.map(({ label, icon: Icon }) => (
-                <div
-                  key={label}
-                  className="flex h-[96px] items-center justify-center gap-2 bg-background font-mono text-[12px] tracking-[0.3px] text-ink-muted uppercase"
-                >
-                  <Icon className="size-4 text-ink-subtle" aria-hidden="true" />
-                  {label}
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-12 text-center font-mono text-[12px] tracking-[0.3px] text-ink-subtle uppercase">
-              Alert destinations
-            </p>
-            <div className="mt-6 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2">
-              {DESTINATIONS.map(({ label, icon: Icon }) => (
-                <div
-                  key={label}
-                  className="flex h-[96px] items-center justify-center gap-2 bg-background font-mono text-[12px] tracking-[0.3px] text-ink-muted uppercase"
-                >
-                  <Icon className="size-4 text-ink-subtle" aria-hidden="true" />
-                  {label}
-                </div>
-              ))}
-            </div>
-          </div>
+          <ProtocolConduit />
         </FrameSection>
 
         {/* ── Volumetric CTA Banner ────────────────────────────── */}
