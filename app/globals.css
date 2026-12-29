@@ -441,7 +441,8 @@
   .pw-cp-aura-rays,
   .pw-cp-dot,
   .pw-oc-card::after,
-  .pw-oc-bar.is-down {
+  .pw-oc-bar.is-down,
+  .pw-footer-watermark {
     animation: none !important;
   }
   .stack-popover {
@@ -471,44 +472,88 @@
   justify-content: center;
   overflow: hidden;
   isolation: isolate;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  background-color: #160c02;
+  border-top: 1px solid var(--border);
+  background-color: var(--background);
 }
 .pw-stage-grad {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(
-    125% 110% at 82% 8%,
-    rgba(254, 240, 138, 0.92) 0%,
-    rgba(245, 158, 11, 0.82) 32%,
-    rgba(146, 64, 14, 0.88) 70%,
-    rgba(28, 12, 2, 0.98) 100%
-  );
+  background:
+    radial-gradient(
+      76% 62% at 50% 0%,
+      rgba(245, 184, 46, 0.26) 0%,
+      rgba(245, 184, 46, 0.09) 48%,
+      transparent 82%
+    ),
+    radial-gradient(
+      46% 42% at 14% 10%,
+      rgba(255, 224, 130, 0.22) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      46% 42% at 86% 12%,
+      rgba(245, 158, 11, 0.16) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      70% 50% at 50% 100%,
+      rgba(245, 184, 46, 0.09) 0%,
+      transparent 76%
+    );
   transition:
     opacity 0.6s ease,
     filter 0.6s ease;
 }
+.dark .pw-stage-grad {
+  background:
+    radial-gradient(
+      72% 58% at 50% 0%,
+      rgba(245, 184, 46, 0.22) 0%,
+      rgba(245, 184, 46, 0.06) 48%,
+      transparent 80%
+    ),
+    radial-gradient(
+      42% 38% at 14% 8%,
+      rgba(255, 224, 130, 0.12) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      42% 38% at 86% 8%,
+      rgba(245, 184, 46, 0.12) 0%,
+      transparent 70%
+    );
+}
 .pw-stage-rays {
   position: absolute;
-  inset: -30%;
+  inset: -20%;
   z-index: 2;
   pointer-events: none;
   background: linear-gradient(
     118deg,
-    transparent 10%,
-    rgba(254, 240, 138, 0.24) 18%,
-    transparent 27%,
-    rgba(251, 191, 36, 0.16) 38%,
-    transparent 48%,
-    rgba(254, 249, 195, 0.28) 60%,
-    transparent 72%,
-    rgba(245, 158, 11, 0.14) 84%,
-    transparent 92%
+    transparent 18%,
+    rgba(245, 184, 46, 0.16) 28%,
+    transparent 38%,
+    rgba(255, 224, 130, 0.12) 52%,
+    transparent 64%,
+    rgba(245, 184, 46, 0.14) 76%,
+    transparent 86%
   );
-  filter: blur(10px);
-  mix-blend-mode: screen;
-  animation: pw-ray-drift 11s ease-in-out infinite alternate;
+  filter: blur(18px);
+  will-change: transform;
+  animation: pw-cp-ray-drift 14s ease-in-out infinite alternate;
+}
+.dark .pw-stage-rays {
+  background: linear-gradient(
+    118deg,
+    transparent 18%,
+    rgba(255, 224, 130, 0.11) 28%,
+    transparent 38%,
+    rgba(245, 184, 46, 0.08) 52%,
+    transparent 64%,
+    rgba(255, 224, 130, 0.09) 76%,
+    transparent 86%
+  );
 }
 .pw-stage-tint {
   position: absolute;
@@ -521,22 +566,36 @@
 .pw-feature-stage.state-alert .pw-stage-tint {
   opacity: 1;
   background: radial-gradient(
-    95% 95% at 50% 50%,
-    rgba(220, 38, 38, 0.26) 0%,
-    rgba(154, 52, 18, 0.34) 60%,
-    rgba(24, 8, 4, 0.4) 100%
+    82% 78% at 50% 45%,
+    rgba(239, 68, 68, 0.12) 0%,
+    rgba(220, 38, 38, 0.05) 56%,
+    transparent 100%
   );
-  mix-blend-mode: multiply;
+}
+.dark .pw-feature-stage.state-alert .pw-stage-tint {
+  background: radial-gradient(
+    85% 82% at 50% 45%,
+    rgba(248, 113, 113, 0.16) 0%,
+    rgba(154, 52, 18, 0.09) 56%,
+    transparent 100%
+  );
 }
 .pw-feature-stage.state-resolved .pw-stage-tint {
   opacity: 1;
-  background: linear-gradient(
-    125deg,
-    rgba(52, 211, 153, 0.22) 0%,
-    rgba(251, 191, 36, 0.1) 55%,
+  background: radial-gradient(
+    82% 78% at 50% 45%,
+    rgba(16, 185, 129, 0.13) 0%,
+    rgba(245, 184, 46, 0.05) 56%,
     transparent 100%
   );
-  mix-blend-mode: screen;
+}
+.dark .pw-feature-stage.state-resolved .pw-stage-tint {
+  background: linear-gradient(
+    125deg,
+    rgba(52, 211, 153, 0.15) 0%,
+    rgba(251, 191, 36, 0.07) 55%,
+    transparent 100%
+  );
 }
 .pw-stage-grain {
   position: absolute;
@@ -545,16 +604,11 @@
   height: 100%;
   z-index: 4;
   pointer-events: none;
-  opacity: 0.44;
+  opacity: 0.24;
   mix-blend-mode: overlay;
 }
-@keyframes pw-ray-drift {
-  0% {
-    transform: translateX(-3%) translateY(-2%) scale(1);
-  }
-  100% {
-    transform: translateX(3%) translateY(2%) scale(1.04);
-  }
+.dark .pw-stage-grain {
+  opacity: 0.36;
 }
 
 .pw-terminal {
@@ -566,11 +620,17 @@
   background: linear-gradient(180deg, #101014 0%, #0a0a0d 100%);
   border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
-    0 22px 50px -12px rgba(0, 0, 0, 0.78),
-    0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 20px 44px -14px rgba(15, 12, 8, 0.34),
+    0 0 0 1px rgba(0, 0, 0, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
   overflow: hidden;
   font-family: var(--font-mono);
+}
+.dark .pw-terminal {
+  box-shadow:
+    0 22px 50px -12px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .pw-term-header {
   display: flex;
@@ -970,12 +1030,75 @@
   font-size: clamp(56px, 13.5vw, 172px);
   font-weight: 800;
   letter-spacing: 0.08em;
-  line-height: 0.72;
+  line-height: 0.8;
+  padding-top: 6px;
   user-select: none;
   pointer-events: none;
-  margin-top: -6px;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0) 95%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0) 95%);
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  /* Light mode: crisp deep amber-obsidian liquid flowing inside letters */
+  background-image:
+    radial-gradient(45% 85% at 22% 55%, rgba(254, 240, 138, 0.95) 0%, rgba(245, 158, 11, 0.2) 55%, transparent 78%),
+    radial-gradient(42% 90% at 78% 45%, rgba(253, 224, 71, 0.9) 0%, rgba(217, 119, 6, 0.25) 55%, transparent 78%),
+    linear-gradient(
+      112deg,
+      #1a0d02 0%,
+      #78350f 18%,
+      #b45309 36%,
+      #f59e0b 50%,
+      #fde047 58%,
+      #b45309 72%,
+      #451a03 88%,
+      #1a0d02 100%
+    );
+  background-size:
+    200% 200%,
+    220% 220%,
+    280% 180%;
+  opacity: 0.42;
+  will-change: background-position;
+  animation: pw-liquid-flow 12s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0.06) 96%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0.06) 96%);
+}
+.dark .pw-footer-watermark {
+  background-image:
+    radial-gradient(48% 90% at 24% 60%, rgba(254, 249, 195, 0.95) 0%, rgba(245, 158, 11, 0.18) 55%, transparent 80%),
+    radial-gradient(44% 85% at 76% 40%, rgba(254, 240, 138, 0.92) 0%, rgba(217, 119, 6, 0.2) 55%, transparent 80%),
+    linear-gradient(
+      112deg,
+      #1a0b02 0%,
+      #451a03 18%,
+      #b45309 36%,
+      #f59e0b 52%,
+      #fef08a 62%,
+      #d97706 76%,
+      #451a03 90%,
+      #1a0b02 100%
+    );
+  opacity: 0.36;
+}
+@keyframes pw-liquid-flow {
+  0% {
+    background-position:
+      10% 35%,
+      90% 65%,
+      0% 50%;
+  }
+  50% {
+    background-position:
+      82% 72%,
+      20% 28%,
+      55% 40%;
+  }
+  100% {
+    background-position:
+      28% 20%,
+      74% 80%,
+      100% 55%;
+  }
 }
 
 @media (max-width: 600px) {

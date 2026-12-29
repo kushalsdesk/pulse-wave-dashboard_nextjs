@@ -165,10 +165,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div
-            aria-hidden="true"
-            className="pw-footer-watermark text-foreground/[0.045] dark:text-white/[0.035]"
-          >
+          <div aria-hidden="true" className="pw-footer-watermark">
             PULSEWAVE
           </div>
         </div>
