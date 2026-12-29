@@ -1045,6 +1045,7 @@
     transparent 86%
   );
   filter: blur(18px);
+  will-change: transform;
   animation: pw-cp-ray-drift 14s ease-in-out infinite alternate;
 }
 .pw-cp-aura-grain {

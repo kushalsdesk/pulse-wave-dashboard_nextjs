@@ -100,13 +100,17 @@ function fmtMs(ms: number) {
  */
 export function MonitorDetailPreview() {
   const areaGradId = useId()
+  const scanGlowId = useId()
   const svgRef = useRef<SVGSVGElement>(null)
+  const linePathRef = useRef<SVGPathElement>(null)
+  const scanDotRef = useRef<SVGCircleElement>(null)
+  const scanHaloRef = useRef<SVGCircleElement>(null)
 
   const [paused, setPaused] = useState(false)
   const [probing, setProbing] = useState(false)
   const [tab, setTab] = useState<DetailTab>('checks')
   const [hoverIdx, setHoverIdx] = useState<number | null>(null)
-  const [scanIdx, setScanIdx] = useState(0)
+  const hoverIdxRef = useRef<number | null>(null)
   const [samples, setSamples] = useState<ProbeSample[]>(INITIAL_SAMPLES)
   const [channels, setChannels] = useState(INITIAL_CHANNELS)
 
@@ -135,13 +139,43 @@ export function MonitorDetailPreview() {
   const areaD = `${lineD} L ${(PAD_L + PLOT_W).toFixed(1)} ${(PAD_T + PLOT_H).toFixed(1)} L ${PAD_L} ${(PAD_T + PLOT_H).toFixed(1)} Z`
 
   useEffect(() => {
+    hoverIdxRef.current = hoverIdx
+  }, [hoverIdx])
+
+  useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (mq.matches) return
-    const id = setInterval(() => {
-      setScanIdx((prev) => (prev + 1) % pts.length)
-    }, 460)
-    return () => clearInterval(id)
-  }, [pts.length])
+    const pathEl = linePathRef.current
+    if (!pathEl) return
+
+    const totalLen = pathEl.getTotalLength()
+    let progress = 0
+    let last = performance.now()
+    let rafId = 0
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05)
+      last = now
+      progress = (progress + dt * 0.17) % 1
+      const pt = pathEl.getPointAtLength(progress * totalLen)
+      const hidden = hoverIdxRef.current !== null
+      const dot = scanDotRef.current
+      const halo = scanHaloRef.current
+      if (dot && halo) {
+        dot.setAttribute('cx', pt.x.toFixed(2))
+        dot.setAttribute('cy', pt.y.toFixed(2))
+        halo.setAttribute('cx', pt.x.toFixed(2))
+        halo.setAttribute('cy', pt.y.toFixed(2))
+        const edgeFade = Math.min(1, progress * 10, (1 - progress) * 10)
+        dot.setAttribute('opacity', hidden ? '0' : (0.95 * edgeFade).toFixed(3))
+        halo.setAttribute('opacity', hidden ? '0' : (0.45 * edgeFade).toFixed(3))
+      }
+      rafId = requestAnimationFrame(tick)
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [lineD])
 
   const active = hoverIdx !== null ? pts[hoverIdx] : null
 
@@ -295,6 +329,13 @@ export function MonitorDetailPreview() {
                       <stop offset="55%" stopColor="#f5b82e" stopOpacity="0.12" />
                       <stop offset="100%" stopColor="#f5b82e" stopOpacity="0" />
                     </linearGradient>
+                    <filter id={scanGlowId} x="-80%" y="-80%" width="260%" height="260%">
+                      <feGaussianBlur stdDeviation="2.8" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
                   </defs>
 
                   {[
@@ -331,6 +372,7 @@ export function MonitorDetailPreview() {
 
                   <path d={areaD} fill={`url(#${areaGradId})`} />
                   <path
+                    ref={linePathRef}
                     d={lineD}
                     fill="none"
                     stroke="#f5b82e"
@@ -352,17 +394,25 @@ export function MonitorDetailPreview() {
                     />
                   ))}
 
-                  {hoverIdx === null && pts[scanIdx] && (
-                    <circle
-                      cx={pts[scanIdx].x}
-                      cy={pts[scanIdx].y}
-                      r="5.5"
-                      fill="none"
-                      stroke="#ffe082"
-                      strokeOpacity="0.65"
-                      strokeWidth="1.2"
-                    />
-                  )}
+                  <circle
+                    ref={scanHaloRef}
+                    cx={pts[0]?.x ?? PAD_L}
+                    cy={pts[0]?.y ?? PAD_T}
+                    r="6.5"
+                    fill="none"
+                    stroke="#ffe082"
+                    strokeWidth="1.2"
+                    opacity="0"
+                  />
+                  <circle
+                    ref={scanDotRef}
+                    cx={pts[0]?.x ?? PAD_L}
+                    cy={pts[0]?.y ?? PAD_T}
+                    r="3.2"
+                    fill="#ffe082"
+                    filter={`url(#${scanGlowId})`}
+                    opacity="0"
+                  />
 
                   {active && (
                     <line

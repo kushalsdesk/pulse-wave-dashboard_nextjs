@@ -107,11 +107,15 @@ export function OverviewPreview({
   facts: { monitors: number; checks: number; openIncidents: number }
 }) {
   const areaGradId = useId()
+  const scanGlowId = useId()
   const svgRef = useRef<SVGSVGElement>(null)
+  const avgPathRef = useRef<SVGPathElement>(null)
+  const scanDotRef = useRef<SVGCircleElement>(null)
+  const scanHaloRef = useRef<SVGCircleElement>(null)
 
   const [range, setRange] = useState<RangeKey>('24h')
   const [hoverIdx, setHoverIdx] = useState<number | null>(null)
-  const [scanIdx, setScanIdx] = useState<number>(0)
+  const hoverIdxRef = useRef<number | null>(null)
   const [checksTracked, setChecksTracked] = useState(facts.checks)
   const [avgMs, setAvgMs] = useState(185)
   const [query, setQuery] = useState('')
@@ -154,13 +158,56 @@ export function OverviewPreview({
   }, [])
 
   useEffect(() => {
+    hoverIdxRef.current = hoverIdx
+  }, [hoverIdx])
+
+  useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (mq.matches) return
-    const id = setInterval(() => {
-      setScanIdx((prev) => (prev + 1) % avgPts.length)
-    }, 420)
-    return () => clearInterval(id)
-  }, [avgPts.length])
+    const pathEl = avgPathRef.current
+    if (!pathEl) return
+
+    const totalLen = pathEl.getTotalLength()
+    // Smooth 60fps stroke draw-in whenever the range changes
+    pathEl.style.transition = 'none'
+    pathEl.style.strokeDasharray = String(totalLen)
+    pathEl.style.strokeDashoffset = String(totalLen)
+    const drawRaf = requestAnimationFrame(() => {
+      pathEl.style.transition = 'stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1)'
+      pathEl.style.strokeDashoffset = '0'
+    })
+
+    // Smooth 60fps scan pulse gliding along the curve (zero React re-renders)
+    let progress = 0
+    let last = performance.now()
+    let rafId = 0
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05)
+      last = now
+      progress = (progress + dt * 0.16) % 1
+      const pt = pathEl.getPointAtLength(progress * totalLen)
+      const hidden = hoverIdxRef.current !== null
+      const dot = scanDotRef.current
+      const halo = scanHaloRef.current
+      if (dot && halo) {
+        dot.setAttribute('cx', pt.x.toFixed(2))
+        dot.setAttribute('cy', pt.y.toFixed(2))
+        halo.setAttribute('cx', pt.x.toFixed(2))
+        halo.setAttribute('cy', pt.y.toFixed(2))
+        const edgeFade = Math.min(1, progress * 10, (1 - progress) * 10)
+        dot.setAttribute('opacity', hidden ? '0' : (0.95 * edgeFade).toFixed(3))
+        halo.setAttribute('opacity', hidden ? '0' : (0.45 * edgeFade).toFixed(3))
+      }
+      rafId = requestAnimationFrame(tick)
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(drawRaf)
+      cancelAnimationFrame(rafId)
+    }
+  }, [avgD])
 
   const filteredMonitors = useMemo(
     () =>
@@ -326,7 +373,6 @@ export function OverviewPreview({
                         onClick={() => {
                           setRange(r)
                           setHoverIdx(null)
-                          setScanIdx(0)
                         }}
                         className={cn(
                           'cursor-pointer rounded-[4px] px-2 py-0.5 font-mono text-[10px] uppercase transition-colors',
@@ -354,6 +400,13 @@ export function OverviewPreview({
                       <stop offset="0%" stopColor="#f5b82e" stopOpacity="0.24" />
                       <stop offset="100%" stopColor="#f5b82e" stopOpacity="0" />
                     </linearGradient>
+                    <filter id={scanGlowId} x="-80%" y="-80%" width="260%" height="260%">
+                      <feGaussianBlur stdDeviation="2.8" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
                   </defs>
 
                   {[
@@ -414,6 +467,7 @@ export function OverviewPreview({
                     strokeDasharray="3 3"
                   />
                   <path
+                    ref={avgPathRef}
                     d={avgD}
                     fill="none"
                     stroke="#f5b82e"
@@ -422,15 +476,25 @@ export function OverviewPreview({
                     strokeLinejoin="round"
                   />
 
-                  {hoverIdx === null && avgPts[scanIdx] && (
-                    <circle
-                      cx={avgPts[scanIdx].x}
-                      cy={avgPts[scanIdx].y}
-                      r="3"
-                      fill="#ffe082"
-                      opacity="0.85"
-                    />
-                  )}
+                  <circle
+                    ref={scanHaloRef}
+                    cx={avgPts[0]?.x ?? PAD_L}
+                    cy={avgPts[0]?.y ?? PAD_T}
+                    r="6.5"
+                    fill="none"
+                    stroke="#ffe082"
+                    strokeWidth="1.2"
+                    opacity="0"
+                  />
+                  <circle
+                    ref={scanDotRef}
+                    cx={avgPts[0]?.x ?? PAD_L}
+                    cy={avgPts[0]?.y ?? PAD_T}
+                    r="3.2"
+                    fill="#ffe082"
+                    filter={`url(#${scanGlowId})`}
+                    opacity="0"
+                  />
 
                   {activePt && activeP95 && (
                     <>

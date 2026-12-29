@@ -79,7 +79,11 @@ export function ProtocolConduit() {
         onArrive?.()
         return
       }
+      const totalLen = pathEl.getTotalLength()
+      const startPt = pathEl.getPointAtLength(0)
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+      dot.setAttribute('cx', startPt.x.toFixed(2))
+      dot.setAttribute('cy', startPt.y.toFixed(2))
       dot.setAttribute('r', '3.4')
       dot.setAttribute('fill', '#fef08a')
       dot.setAttribute('filter', `url(#${glowId})`)
@@ -88,7 +92,7 @@ export function ProtocolConduit() {
       activePulsesRef.current.push({
         el: dot,
         pathEl,
-        totalLen: pathEl.getTotalLength(),
+        totalLen,
         progress: 0,
         speed: 2.1,
         onArrive,

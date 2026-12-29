@@ -381,7 +381,14 @@ export function ObservabilityEngine() {
       onArrive?: (() => void) | null
     }) {
       const totalLen = pathEl.getTotalLength()
-      const dot = svgEl('circle', { r: 3.8, fill: color, filter: 'url(#pulseBloom)' })
+      const startPt = pathEl.getPointAtLength(reverse ? totalLen : 0)
+      const dot = svgEl('circle', {
+        cx: startPt.x.toFixed(2),
+        cy: startPt.y.toFixed(2),
+        r: 3.8,
+        fill: color,
+        filter: 'url(#pulseBloom)',
+      })
       packetsLayer.appendChild(dot)
       packets.push({ el: dot, pathEl, totalLen, reverse, progress: 0, speed, onArrive })
     }
